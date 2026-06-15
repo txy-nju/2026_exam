@@ -1,0 +1,9 @@
+# Claude Code local settings (contains API keys)
+.claude/settings.local.json
+.claude/sessions/
+
+# Obsidian Claudian plugin config (contains API keys in environmentVariables)
+.claude/claudian-settings.json
+
+# Obsidian workspace (personal layout, changes frequently)
+.obsidian/workspace.json

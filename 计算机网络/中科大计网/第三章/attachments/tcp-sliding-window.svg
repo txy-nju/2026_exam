@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+    </filter>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9C27B0"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+    <linearGradient id="whiteGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+    <marker id="arrowRight" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="520" rx="12" fill="#F8F9FA" stroke="#CCC" stroke-width="1"/>
+
+  <!-- 标题 -->
+  <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">TCP 滑动窗口（Sliding Window）— 发送缓冲区</text>
+
+  <!-- ========== 大窗口边框 ========== -->
+  <rect x="40" y="60" width="720" height="70" rx="8" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="8,4"/>
+
+  <!-- 绿色区域：已发送并已确认 -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="68" width="250" height="54" rx="6" fill="url(#greenGrad)" opacity="0.92"/>
+    <text x="225" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="white">已发送并已确认 ✅</text>
+  </g>
+
+  <!-- 紫色区域：已发送但尚未确认 -->
+  <g filter="url(#shadow)">
+    <rect x="355" y="68" width="180" height="54" rx="6" fill="url(#purpleGrad)" opacity="0.92"/>
+    <text x="445" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="white">已发送但尚未确认</text>
+    <text x="445" y="115" text-anchor="middle" font-size="12" fill="#FFD54F">⏱ 定时器关联此区域</text>
+  </g>
+
+  <!-- 白色区域：准备发送或尚未发送 -->
+  <g filter="url(#shadow)">
+    <rect x="540" y="68" width="200" height="54" rx="6" fill="url(#whiteGrad)" stroke="#999" stroke-width="1" opacity="0.92"/>
+    <text x="640" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">准备发送 / 尚未发送</text>
+  </g>
+
+  <!-- ========== 序列号条 ========== -->
+  <text x="40" y="170" font-size="15" font-weight="bold" fill="#333">序列号（Seq）：</text>
+
+  <g font-size="14" text-anchor="middle">
+    <!-- 0-4 -->
+    <rect x="100" y="178" width="50" height="38" rx="4" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+    <text x="125" y="202" fill="#2E7D32" font-weight="bold">0</text>
+    <rect x="155" y="178" width="50" height="38" rx="4" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+    <text x="180" y="202" fill="#2E7D32" font-weight="bold">1</text>
+    <rect x="210" y="178" width="50" height="38" rx="4" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+    <text x="235" y="202" fill="#2E7D32" font-weight="bold">2</text>
+    <rect x="265" y="178" width="50" height="38" rx="4" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+    <text x="290" y="202" fill="#2E7D32" font-weight="bold">3</text>
+    <rect x="320" y="178" width="50" height="38" rx="4" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+    <text x="345" y="202" fill="#2E7D32" font-weight="bold">4</text>
+
+    <!-- 箭头分隔 -->
+    <text x="382" y="202" font-size="18" fill="#888">▶</text>
+
+    <!-- 5-7 -->
+    <rect x="398" y="178" width="50" height="38" rx="4" fill="#E1BEE7" stroke="#9C27B0" stroke-width="1.5"/>
+    <text x="423" y="202" fill="#6A1B9A" font-weight="bold">5 ⏱</text>
+    <rect x="453" y="178" width="50" height="38" rx="4" fill="#E1BEE7" stroke="#9C27B0" stroke-width="1.5"/>
+    <text x="478" y="202" fill="#6A1B9A" font-weight="bold">6</text>
+    <rect x="508" y="178" width="50" height="38" rx="4" fill="#E1BEE7" stroke="#9C27B0" stroke-width="1.5"/>
+    <text x="533" y="202" fill="#6A1B9A" font-weight="bold">7</text>
+
+    <!-- 箭头分隔 -->
+    <text x="568" y="202" font-size="18" fill="#888">▶</text>
+
+    <!-- 8-11 -->
+    <rect x="585" y="178" width="50" height="38" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1.5"/>
+    <text x="610" y="202" fill="#999" font-weight="bold">8</text>
+    <rect x="640" y="178" width="50" height="38" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1.5"/>
+    <text x="665" y="202" fill="#999" font-weight="bold">9</text>
+    <rect x="695" y="178" width="50" height="38" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1.5"/>
+    <text x="720" y="202" fill="#999" font-weight="bold">10</text>
+  </g>
+
+  <!-- ========== 关键标注区域 ========== -->
+  <rect x="40" y="240" width="720" height="160" rx="8" fill="#FFF" stroke="#DDD" stroke-width="1" filter="url(#shadow)"/>
+
+  <!-- 三个指标标注 -->
+  <text x="60" y="270" font-size="16" font-weight="bold" fill="#333">关键指针与概念：</text>
+
+  <!-- 指针1：SendBase -->
+  <line x1="130" y1="295" x2="220" y2="295" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <text x="60" y="300" font-size="14" fill="#2E7D32" font-weight="bold">SendBase</text>
+  <text x="230" y="300" font-size="13" fill="#555">最早未确认的序号（这里 = 5）— 定时器绑定的位置</text>
+
+  <!-- 指针2：NextSeqNum -->
+  <line x1="130" y1="330" x2="380" y2="330" stroke="#9C27B0" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <text x="60" y="335" font-size="14" fill="#7B1FA2" font-weight="bold">NextSeqNum</text>
+  <text x="390" y="335" font-size="13" fill="#555">下一个准备发送的序号（这里 = 8）</text>
+
+  <!-- 指针3：窗口边界 -->
+  <line x1="130" y1="365" x2="700" y2="365" stroke="#FF6F00" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <text x="60" y="370" font-size="14" fill="#E65100" font-weight="bold">Window Size</text>
+  <text x="710" y="370" font-size="13" fill="#555">接收方通告的窗口大小 = 可发送的最大数据量</text>
+
+  <!-- ========== 核心逻辑总结 ========== -->
+  <rect x="40" y="420" width="720" height="80" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1"/>
+
+  <text x="60" y="450" font-size="15" font-weight="bold" fill="#1565C0">💡 核心逻辑</text>
+
+  <circle cx="72" cy="470" r="10" fill="#388E3C"/>
+  <text x="72" y="475" text-anchor="middle" font-size="12" fill="white" font-weight="bold">1</text>
+  <text x="88" y="475" font-size="13" fill="#333">新 ACK 到达 → <tspan fill="#388E3C" font-weight="bold">SendBase 右移</tspan>（绿色扩大，窗口滑动）</text>
+
+  <circle cx="72" cy="490" r="10" fill="#9C27B0"/>
+  <text x="72" y="495" text-anchor="middle" font-size="12" fill="white" font-weight="bold">2</text>
+  <text x="88" y="495" font-size="13" fill="#333">重传仅针对 <tspan fill="#7B1FA2" font-weight="bold">SendBase 所在的最老未确认段</tspan></text>
+</svg>
